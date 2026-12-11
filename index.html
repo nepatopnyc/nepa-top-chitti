@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>NEPA TOP — Chitti AI Receptionist V2</title>
+<title>NEPA TOP — DIVA (VX-0100) AI Receptionist V3</title>
 
 <style>
 :root{
@@ -367,6 +367,64 @@ label{
     border-radius:0;
   }
 }
+
+/* ===== NEPA TOP x DIVA (VX-0100) — clean, consistent look ===== */
+:root{ --gold:#e9a825; --gold2:#ffcf5a; --card:#111; --edge:#2a2418; }
+body{ background:#070707; }
+.app{ max-width:560px; padding:14px 14px 40px; }
+.brand,.card{ background:var(--card); border:1px solid var(--edge); border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+.brand{ padding:22px 18px 18px; border-top:3px solid var(--gold); }
+.mtn{ display:block; width:110px; height:auto; margin:0 auto 2px; mix-blend-mode:lighten; }
+.vxcode{ color:#3b82f6; font-weight:900; font-size:15px; letter-spacing:3px; margin-bottom:10px; }
+.topflag{ font-size:58px; line-height:1; margin:0 auto -6px; }
+h1{ font-family:Georgia,serif; font-style:italic; font-weight:900; font-size:clamp(46px,13vw,64px); margin:8px 0 16px; line-height:1.05; }
+h1 .nepa,.greeting .nepa{ color:#e52222; } h1 .top,.greeting .top{ color:#fff; }
+.flag{ font-style:normal; font-size:1em; vertical-align:-.02em; }
+.tag{ color:#fff; font-weight:700; letter-spacing:1.5px; font-size:12.5px; line-height:1.9; margin-bottom:22px; }
+.chitti{ background:none; border:0; padding:0; margin:18px 0 0; }
+.diva-hero{ text-align:center; }
+.diva{ display:block; width:min(200px,52vw); aspect-ratio:1; object-fit:cover; margin:12px auto 18px; border-radius:50%; background:#fff; box-shadow:0 0 16px 4px rgba(255,255,255,.5),0 0 40px 10px rgba(255,190,60,.42); }
+.greeting{ font-size:clamp(24px,6.6vw,30px); line-height:1.35; font-weight:800; margin:14px 0 6px; }
+.greeting strong{ display:block; }
+.greeting .sub{ display:block; font-size:clamp(16px,4.4vw,19px); font-weight:500; color:#eee; margin-top:14px; line-height:1.55; }
+.gold{ color:var(--gold2); }
+.hero-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px; }
+.order-btn,.call-btn{ display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; min-height:54px; font-size:17px; font-weight:800; text-decoration:none; }
+.order-btn{ background:linear-gradient(180deg,#ffd45a,#e9a825); color:#111; padding:6px 14px 6px 6px; }
+.order-btn img{ width:54px; height:auto; }
+.order-btn,.call-btn{ white-space:nowrap; font-size:16px; }
+.phone-line{ margin-top:8px; color:#bdb5a6; font-size:14px; }
+.phone-line a{ color:var(--gold2); font-weight:700; text-decoration:none; }
+.call-btn{ background:linear-gradient(180deg,#1fa142,#0d5f25); color:#fff; border:1px solid #3fd86a; }
+.lang-link{ background:none; color:var(--muted); font-size:13px; font-weight:600; padding:12px 8px 4px; text-decoration:underline; }
+.status{ font-size:14px; }
+.brand-foot{ margin-top:10px; color:#8d8577; font-size:11.5px; letter-spacing:1px; }
+.workspace{ grid-template-columns:1fr; gap:14px; margin-top:14px; }
+.card{ padding:16px; }
+.card h2{ font-size:24px; margin-bottom:10px; }
+.tabs{ display:grid; grid-template-columns:1fr 1fr; background:#0a0a0a; border:1px solid var(--edge); border-radius:14px; padding:4px; margin-bottom:12px; }
+.tabs button{ background:none; color:var(--muted); font-size:16px; padding:11px; border-radius:10px; }
+.tabs button.on{ background:var(--gold); color:#111; }
+.menu-grid{ grid-template-columns:1fr; gap:0; }
+.item{ display:flex; align-items:center; gap:12px; width:100%; background:none; border:0; border-bottom:1px solid #222; border-radius:0; padding:12px 2px; text-align:left; }
+.item:last-child{ border-bottom:0; }
+.item-text{ flex:1; }
+.item strong{ font-size:17px; font-weight:700; }
+.item span{ font-size:16px; color:var(--gold2); font-weight:700; margin-top:3px; }
+.pic{ position:relative; flex:none; width:88px; height:88px; }
+.pic img{ width:88px; height:88px; object-fit:cover; border-radius:16px; background:#000; }
+.pic .add{ position:absolute; right:-6px; bottom:-6px; width:32px; height:32px; border-radius:50%; background:var(--gold); color:#111; font-weight:900; font-size:20px; line-height:32px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.6); }
+.pic .qty{ position:absolute; left:-6px; top:-6px; min-width:26px; height:26px; padding:0 6px; border-radius:13px; background:#e52222; color:#fff; font-size:14px; font-weight:800; line-height:26px; text-align:center; }
+.actions{ justify-content:flex-start; }
+.diva-btn{ background:none; border:0; padding:0; margin:0 auto; display:block; cursor:pointer; }
+.diva-hint{ display:inline-block; margin:-4px 0 10px; padding:6px 14px; border-radius:20px; background:#1a1a1a; border:1px solid var(--edge); color:var(--gold2); font-size:14px; font-weight:700; }
+.diva-btn.listening .diva{ animation:divaPulse 1.1s ease-in-out infinite; }
+.diva-btn.listening .diva-hint{ background:#e52222; color:#fff; border-color:#e52222; }
+.diva-btn.speaking .diva-hint{ background:var(--gold); color:#111; }
+@keyframes divaPulse{ 0%,100%{ box-shadow:0 0 16px 4px rgba(255,255,255,.5),0 0 40px 10px rgba(255,190,60,.42);} 50%{ box-shadow:0 0 26px 10px rgba(255,255,255,.75),0 0 70px 24px rgba(255,80,80,.55);} }
+.heard{ margin-top:8px; font-size:14px; color:#bdb5a6; font-style:italic; min-height:1em; }
+@media (prefers-reduced-motion:reduce){ .diva-btn.listening .diva{ animation:none; } }
+.receipt .r-brand{ margin:-8px 0 2px; font-family:Georgia,serif; font-size:30px; }
 </style>
 </head>
 
@@ -375,67 +433,28 @@ label{
 <div class="app">
 
 <section class="brand">
-
-<div class="mountain">
-🏔️
-</div>
-
-<h1>
-<span class="nepa">NEPA</span>
-<span class="top">TOP</span>
-🇳🇵
-</h1>
-
-<div class="tag">
-AUTHENTIC NEPALI FLAVORS • MADE WITH LOVE
-</div>
-
+<div class="topflag" aria-label="Nepal flag">🇳🇵</div>
+<div class="vxcode">VX-1111</div>
+<h1><span class="nepa">NEPA</span> <span class="top">TOP</span></h1>
+<div class="tag">AUTHENTIC NEPALI FLAVORS •<br>MADE WITH LOVE</div>
 <div class="chitti">
-
-<div class="avatar">
-🤖
-</div>
-
+<div class="diva-hero">
+<button class="diva-btn" id="divaBtn" onclick="divaTap()" aria-label="Talk to DIVA to order by voice"><img class="diva" src="img/diva.jpg" alt="DIVA (VX-0100)"><span class="diva-hint" id="divaHint">🎤 Tap DIVA to order by voice</span></button>
 <div class="greeting">
-
-<strong>
-Namaste! Welcome to NEPA TOP!
-</strong>
-
-<br>
-
-I’m Chitti, your AI assistant.
-How can I help you today?
-
+<strong>Namaste! Welcome to <span class="nepa">NEPA</span> <span class="top">TOP</span>!</strong>
+<span class="sub">I’m <b class="gold">DIVA (VX-0100)</b>, your AI assistant. How can I help you today?</span>
 </div>
-
-<div class="actions">
-
-<button
-class="primary"
-onclick="startOrder()"
->
-🎙️ Tap to Order
-</button>
-
-<button
-class="secondary"
-onclick="toggleLanguage()"
->
-🇳🇵 English / नेपाली
-</button>
-
 </div>
-
-<div
-class="status"
-id="status"
->
-Chitti is ready to take your order.
+<div class="hero-actions">
+<button class="order-btn" onclick="startOrder()"><img src="img/momo-btn.png" alt="">Tap to Order</button>
+<a class="call-btn" id="callBtn" href="tel:+19177726463">📞 Call Now</a>
 </div>
-
+<div class="phone-line">Call or text: <a href="tel:+19177726463">+1 (917) 772-6463</a></div>
+<button class="lang-link" onclick="toggleLanguage()">English / नेपाली</button>
+<div class="status" id="status">DIVA (VX-0100) is ready to take your order.</div>
+<div class="heard" id="heard"></div>
+<div class="brand-foot">NEPA TOP · DIVA (VX-0100) · EST. 2026</div>
 </div>
-
 </section>
 
 
@@ -452,6 +471,11 @@ id="workspace"
 Menu
 </h2>
 
+<div class="tabs">
+<button id="tabFood" class="on" onclick="showFood()">Food</button>
+<button id="tabDrinks" onclick="showDrinks()">Drinks</button>
+</div>
+
 <div
 class="menu-grid"
 id="menuGrid"
@@ -462,19 +486,6 @@ class="actions"
 style="justify-content:flex-start"
 >
 
-<button
-class="secondary"
-onclick="showFood()"
->
-🍽️ Food
-</button>
-
-<button
-class="secondary"
-onclick="showDrinks()"
->
-🥤 Drinks
-</button>
 
 <button
 class="danger"
@@ -499,7 +510,7 @@ id="kitchenCard"
 
 <div class="status">
 
-Customer-facing Chitti says approximately
+Customer-facing DIVA (VX-0100) says approximately
 10–15 minutes.
 
 Kitchen chooses the final estimated ready time
@@ -850,7 +861,7 @@ when the backend/email service is connected.
 <div class="footer">
 
 NEPA TOP •
-Chitti AI Receptionist •
+DIVA (VX-0100) AI Receptionist •
 EST. 2026
 
 </div>
@@ -989,6 +1000,32 @@ nepali
 }
 
 
+// Store phone for the Call Now button. Empty until the owner confirms the number.
+const STORE_PHONE = "+19177726463";
+
+const ITEM_IMAGES = {
+"Chicken Momo (8 pcs)":"chicken-momo","Veg Momo (8 pcs)":"veg-momo","Chicken Chowmein":"chicken-chowmein",
+"Veg Chowmein":"veg-chowmein","Chicken Curry with Rice":"chicken-curry","Aalu Chop (2 pcs)":"aalu-chop",
+"Extra Chop":"extra-chop","Nepali Masala Chiya":"masala-chiya","Bottled Water":"water","Coke":"coke",
+"Sprite":"sprite","Dr Pepper":"dr-pepper","Mexican Coke":"mexican-coke"
+};
+
+let currentMenu = null;
+
+function setTab(id){
+["tabFood","tabDrinks"].forEach(t=>{ const el=document.getElementById(t); if(el) el.classList.toggle("on", t===id); });
+}
+
+function itemImage(name){
+return "img/" + (ITEM_IMAGES[name] || "chicken-momo") + ".jpg";
+}
+
+function callNow(){
+if(STORE_PHONE){ window.location.href = "tel:" + STORE_PHONE; }
+else { document.getElementById("status").textContent = "Phone number coming soon. Please tap “Tap to Order”."; }
+return false;
+}
+
 function renderMenu(items){
 
 const grid =
@@ -1007,13 +1044,15 @@ button.className =
 button.innerHTML =
 
 `
-<strong>
-${item.name}
-</strong>
-
-<span>
-${money(item.price)}
-</span>
+<div class="item-text">
+<strong>${item.name}</strong>
+<span>${money(item.price)}</span>
+</div>
+<div class="pic">
+<img src="${itemImage(item.name)}" alt="">
+${order[item.name] && order[item.name].qty ? `<b class="qty">${order[item.name].qty}</b>` : ""}
+<b class="add">+</b>
+</div>
 `;
 
 button.onclick =
@@ -1033,6 +1072,8 @@ document
 .textContent =
 "Menu";
 
+currentMenu = food;
+setTab("tabFood");
 renderMenu(food);
 
 }
@@ -1045,6 +1086,8 @@ document
 .textContent =
 "Drinks";
 
+currentMenu = drinks;
+setTab("tabDrinks");
 renderMenu(drinks);
 
 }
@@ -1109,6 +1152,9 @@ return getSubtotal() + getTaxAmount() + getTipAmount();
 
 
 function renderOrder(){
+
+if(currentMenu) setTimeout(()=>renderMenu(currentMenu),0);
+
 
 const box =
 document.getElementById("orderLines");
@@ -1335,7 +1381,7 @@ document
 .getElementById("message")
 .textContent =
 
-"Perfect! Please confirm your order. Chitti estimates approximately 10–15 minutes. Can I get your name and phone number, please?";
+"Perfect! Please confirm your order. DIVA (VX-0100) estimates approximately 10–15 minutes. Can I get your name and phone number, please?";
 
 updateTotals();
 
@@ -1455,7 +1501,7 @@ document
 .getElementById("message")
 .textContent =
 
-`Thank you, ${name}! Your order is confirmed. Chitti estimates approximately 10–15 minutes. The kitchen will now review the order and set the final ready time.`;
+`Thank you, ${name}! Your order is confirmed. DIVA (VX-0100) estimates approximately 10–15 minutes. The kitchen will now review the order and set the final ready time.`;
 
 
 document
@@ -1565,10 +1611,10 @@ id="printReceipt"
 >
 
 <div class="receipt-center">
-  <h2 style="margin:0;">NEPA TOP 🇳🇵</h2>
+  <h2 class="r-brand"><span style="color:#d71920;">NEPA</span> <span style="color:#1d4ed8;">TOP</span> 🇳🇵</h2>
   <div><strong>Authentic Nepali Taste</strong></div>
   <div style="font-size:12px;">EST. 2026</div>
-  <div style="font-size:12px;">Powered by Vision X</div>
+  <div style="font-size:12px;">Powered by <strong style="color:#1d4ed8;">Vision X</strong></div>
 </div>
 
 
@@ -1695,7 +1741,7 @@ ${readyText}
 
 <div class="receipt-center">
 
-Thank you for choosing NEPA TOP!
+Thank you for choosing<br><span style="white-space:nowrap;"><strong style="color:#d71920;">NEPA</strong> <strong style="color:#1d4ed8;">TOP</strong>! 🙏</span>
 
 </div>
 
@@ -1721,7 +1767,7 @@ document
 <div class="email-preview">
 
 <h3>
-NEPA TOP 🇳🇵
+<span style="color:#d71920;">NEPA</span> <span style="color:#1d4ed8;">TOP</span> 🇳🇵
 </h3>
 
 <p>
@@ -1880,30 +1926,138 @@ nepali
 ?
 
 `
-<strong>
-नमस्ते! NEPA TOP मा स्वागत छ!
-</strong>
-
-<br>
-
-म Chitti, तपाईंको AI assistant।
-आज के अर्डर गर्नुहुन्छ?
+<strong>नमस्ते! <span class="nepa">NEPA</span> <span class="top">TOP</span> मा स्वागत छ!</strong>
+<span class="sub">म <b class="gold">DIVA (VX-0100)</b>, तपाईंको AI assistant। आज के अर्डर गर्नुहुन्छ?</span>
 `
 
 :
 
 `
-<strong>
-Namaste! Welcome to NEPA TOP!
-</strong>
-
-<br>
-
-I’m Chitti, your AI assistant.
-How can I help you today?
+<strong>Namaste! Welcome to <span class="nepa">NEPA</span> <span class="top">TOP</span>!</strong>
+<span class="sub">I’m <b class="gold">DIVA (VX-0100)</b>, your AI assistant. How can I help you today?</span>
 `;
 
 }
+
+
+/* ===== DIVA (VX-0100) voice ordering — free, runs in the browser ===== */
+const VOICE_ITEMS = [
+  {name:"Mexican Coke", keys:["mexican coke","mexican coca","मेक्सिकन"]},
+  {name:"Chicken Momo (8 pcs)", keys:["chicken momo","chicken mo mo","chicken momos","kukhura momo","कुखुरा","चिकेन मम","चिकन मम","chicken mamo"]},
+  {name:"Veg Momo (8 pcs)", keys:["veg momo","veggie momo","vegetable momo","veg mo mo","veg momos","भेज मम","तरकारी मम","veg mamo"]},
+  {name:"Chicken Chowmein", keys:["chicken chowmein","chicken chow mein","chicken chaumin","चिकेन चाउमिन","चिकन चाउमिन"]},
+  {name:"Veg Chowmein", keys:["veg chowmein","veg chow mein","vegetable chow mein","veg chaumin","भेज चाउमिन"]},
+  {name:"Chicken Curry with Rice", keys:["chicken curry","curry rice","curry with rice","कुखुराको मासु","चिकेन करी","चिकन करी","masu bhat"]},
+  {name:"Extra Chop", keys:["extra chop","एक्स्ट्रा चप"]},
+  {name:"Aalu Chop (2 pcs)", keys:["aalu chop","alu chop","aloo chop","potato chop","आलु चप"]},
+  {name:"Nepali Masala Chiya", keys:["masala chiya","masala chai","masala tea","chiya","chai","tea","चिया"]},
+  {name:"Bottled Water", keys:["water","bottle water","bottled water","pani","पानी"]},
+  {name:"Dr Pepper", keys:["dr pepper","doctor pepper","dr. pepper"]},
+  {name:"Sprite", keys:["sprite","स्प्राइट"]},
+  {name:"Coke", keys:["coke","coca cola","cola","कोक"]}
+];
+const NUM_WORDS = {one:1,a:1,an:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+  ek:1,dui:2,tin:3,char:4,panch:5,"एक":1,"दुई":2,"दुइ":2,"तीन":3,"तिन":3,"चार":4,"पाँच":5,"पाच":5,"छ":6,"सात":7,"आठ":8,"नौ":9,"दश":10};
+const DONE_WORDS = ["that's all","thats all","that is all","done","finish","review","checkout","check out","नै हो","बस","bas","sakiyo","सकियो","पुग्यो","pugyo"];
+const CLEAR_WORDS = ["clear","cancel","start over","हटाउ","सबै हटा"];
+
+let divaRec = null, divaOn = false, divaMisses = 0;
+
+function divaSay(text, then){
+  const btn = document.getElementById("divaBtn");
+  document.getElementById("status").textContent = text;
+  if(!("speechSynthesis" in window)){ if(then) then(); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = nepali ? "hi-IN" : "en-US";
+  u.rate = 1;
+  const voices = speechSynthesis.getVoices();
+  const pick = voices.find(v=>v.lang===u.lang && /female|samantha|victoria|zira|lekha|google/i.test(v.name)) || voices.find(v=>v.lang===u.lang);
+  if(pick) u.voice = pick;
+  btn.classList.add("speaking");
+  u.onend = ()=>{ btn.classList.remove("speaking"); if(then) then(); };
+  u.onerror = u.onend;
+  speechSynthesis.speak(u);
+}
+
+function divaParse(text){
+  let t = " " + text.toLowerCase().replace(/[,.!?]/g," ").replace(/\s+/g," ") + " ";
+  const added = [];
+  for(const it of VOICE_ITEMS){
+    for(const k of it.keys){
+      let idx = t.indexOf(k);
+      while(idx !== -1){
+        const before = t.slice(0, idx).trim().split(" ");
+        const w = before[before.length-1] || "";
+        let qty = parseInt(w,10);
+        if(isNaN(qty)) qty = NUM_WORDS[w] || 1;
+        qty = Math.min(Math.max(qty,1),20);
+        added.push({name:it.name, qty});
+        t = t.slice(0, idx) + " ".repeat(k.length) + t.slice(idx + k.length);
+        idx = t.indexOf(k);
+      }
+    }
+  }
+  return added;
+}
+
+function divaHandle(text){
+  document.getElementById("heard").textContent = "“" + text + "”";
+  const low = text.toLowerCase();
+  if(CLEAR_WORDS.some(w=>low.includes(w))){
+    clearOrder();
+    divaSay(nepali ? "अर्डर हटाएँ। के अर्डर गर्नुहुन्छ?" : "Order cleared. What would you like?", divaListen);
+    return;
+  }
+  const added = divaParse(text);
+  if(added.length){
+    divaMisses = 0;
+    if(document.getElementById("workspace").classList.contains("hidden")) startOrder();
+    const all = [...food, ...drinks];
+    added.forEach(a=>{ const item = all.find(i=>i.name===a.name); for(let n=0;n<a.qty;n++) addItem(item); });
+    const list = added.map(a=>a.qty + " " + a.name.replace(/ \(.*\)/,"")).join(", ");
+    divaSay(nepali ? list + " थपेँ। अरू केही?" : "Added " + list + ". Anything else?", divaListen);
+    return;
+  }
+  if(DONE_WORDS.some(w=>low.includes(w))){
+    divaOn = false;
+    divaSay(nepali ? "धन्यवाद! कृपया आफ्नो अर्डर हेरेर नाम र फोन राख्नुहोस्।" : "Thank you! Please check your order and add your name and phone.", ()=>{ try{ reviewOrder(); }catch(e){} });
+    return;
+  }
+  divaMisses++;
+  if(divaMisses >= 2){ divaOn = false; divaSay(nepali ? "माफ गर्नुहोस्, बुझिनँ। फेरि बोल्न DIVA थिच्नुहोस्।" : "Sorry, I didn't catch that. Tap DIVA to try again.", null); return; }
+  divaSay(nepali ? "माफ गर्नुहोस्, फेरि भन्नुहोस्। जस्तै: दुई चिकेन मम।" : "Sorry, please say it again. For example: two chicken momo.", divaListen);
+}
+
+function divaListen(){
+  if(!divaOn) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("divaBtn"), hint = document.getElementById("divaHint");
+  if(!SR){ divaOn = false; document.getElementById("status").textContent = "Voice ordering works in Safari or Chrome. Please use “Tap to Order”."; return; }
+  divaRec = new SR();
+  divaRec.lang = nepali ? "ne-NP" : "en-US";
+  divaRec.interimResults = false;
+  divaRec.maxAlternatives = 1;
+  let got = false;
+  divaRec.onresult = e => { got = true; divaHandle(e.results[0][0].transcript); };
+  divaRec.onerror = e => {
+    if(e.error === "language-not-supported" && divaRec.lang === "ne-NP"){ got = true; divaRec.lang = "hi-IN"; try{ divaRec.start(); got=false; }catch(x){} return; }
+    if(e.error === "not-allowed" || e.error === "service-not-allowed"){ got = true; divaOn = false; document.getElementById("status").textContent = "Please allow the microphone, or tap DIVA again."; }
+  };
+  divaRec.onstart = () => { btn.classList.add("listening"); hint.textContent = nepali ? "🎤 सुन्दैछु…" : "🎤 Listening…"; };
+  divaRec.onend = () => {
+    btn.classList.remove("listening"); hint.textContent = nepali ? "🎤 बोलेर अर्डर गर्न DIVA थिच्नुहोस्" : "🎤 Tap DIVA to order by voice";
+    if(!got && divaOn){ divaMisses++; if(divaMisses < 2) divaListen(); else { divaOn = false; document.getElementById("status").textContent = nepali ? "फेरि बोल्न DIVA थिच्नुहोस्।" : "Tap DIVA to talk again."; } }
+  };
+  try{ divaRec.start(); }catch(e){ divaOn = false; }
+}
+
+function divaTap(){
+  if(divaOn){ divaOn = false; try{ divaRec && divaRec.stop(); speechSynthesis.cancel(); }catch(e){} return; }
+  divaOn = true; divaMisses = 0;
+  divaSay(nepali ? "नमस्ते! म DIVA। के अर्डर गर्नुहुन्छ?" : "Namaste! I'm DIVA. What would you like to order?", divaListen);
+}
+try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }catch(e){}
 
 showFood();
 
