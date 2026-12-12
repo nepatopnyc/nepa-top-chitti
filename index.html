@@ -433,6 +433,16 @@ h1 .nepa,.greeting .nepa{ color:#e52222; } h1 .top,.greeting .top{ color:#fff; }
 #receiptOverlay .ro-tip{ color:#fff; font-size:16px; margin:0 0 12px; }
 #receiptOverlay button{ margin-top:12px; width:100%; }
 .pic .minus{ position:absolute; left:-6px; bottom:-6px; width:32px; height:32px; border-radius:50%; background:#2a2a2a; color:#fff; border:2px solid var(--gold); font-weight:900; font-size:22px; line-height:28px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.6); }
+.stars{ display:flex; gap:6px; margin:4px 0 12px; }
+.stars button{ background:none; border:0; font-size:38px; line-height:1; padding:2px; color:#3a3a3a; min-width:44px; min-height:44px; }
+.stars button.on{ color:#ffc531; }
+#reviewCard textarea{ width:100%; box-sizing:border-box; background:#0a0a0a; color:#fff; border:1px solid #333; border-radius:12px; padding:12px; font:inherit; font-size:16px; }
+.reviews-wall{ margin-top:14px; }
+.rw-avg{ font-size:18px; font-weight:800; color:#ffc531; margin-bottom:8px; }
+.rw-item{ border-top:1px solid #222; padding:12px 0; }
+.rw-item .rw-stars{ color:#ffc531; letter-spacing:2px; }
+.rw-item p{ margin:6px 0 4px; color:#eee; }
+.rw-item small{ color:#8d8577; }
 </style>
 </head>
 
@@ -866,8 +876,27 @@ when the backend/email service is connected.
 
 </div>
 
+<div class="card hidden" id="reviewCard">
+<h2>⭐ Rate your order</h2>
+<div class="stars" id="starPick" role="radiogroup" aria-label="Rating">
+<button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+</div>
+<label for="reviewName">Your name (optional)</label>
+<input id="reviewName" maxlength="60" placeholder="Name">
+<label for="reviewText">Your review (optional)</label>
+<textarea id="reviewText" maxlength="500" rows="3" placeholder="How was your food?"></textarea>
+<div class="actions"><button class="primary" id="reviewSend" onclick="sendReview()">Send Review</button></div>
+<div class="status" id="reviewMsg"></div>
 </div>
 
+</div>
+
+</section>
+
+<section class="card reviews-wall hidden" id="reviewsWall">
+<h2>What customers say</h2>
+<div class="rw-avg" id="rwAvg"></div>
+<div id="rwList"></div>
 </section>
 
 
@@ -1360,6 +1389,10 @@ document
 .classList.add("hidden");
 
 document
+.getElementById("reviewCard")
+.classList.add("hidden");
+
+document
 .getElementById("kitchenCard")
 .classList.add("hidden");
 
@@ -1535,6 +1568,8 @@ buildReceipt();
 document
 .getElementById("receiptCard")
 .classList.remove("hidden");
+
+showReviewCard();
 
 
 document
@@ -2160,6 +2195,56 @@ async function saveReceiptPhoto(){
 
 const _buildReceiptOriginal = buildReceipt;
 buildReceipt = function(){ const r=_buildReceiptOriginal.apply(this,arguments); scheduleReceiptImage(); return r; };
+
+
+/* ===== Customer reviews (stored in the GDP/Vision X Supabase; shown only after the owner approves) ===== */
+const REVIEW_API = "https://mepdwgyezmsfpvehsdwd.supabase.co/rest/v1/nepatop_reviews";
+const REVIEW_KEY = "sb_publishable_qR3DYV1dkOPK1LRQY_oMHg_4_ag43jB";
+let reviewStars = 0;
+
+function paintStars(){
+  document.querySelectorAll("#starPick button").forEach(b=>b.classList.toggle("on", +b.dataset.v <= reviewStars));
+}
+document.querySelectorAll("#starPick button").forEach(b=>b.addEventListener("click",()=>{ reviewStars=+b.dataset.v; paintStars(); }));
+
+function showReviewCard(){
+  const c=document.getElementById("reviewCard");
+  if(!c) return;
+  reviewStars=0; paintStars();
+  document.getElementById("reviewText").value="";
+  const n=document.getElementById("name"); document.getElementById("reviewName").value = n ? n.value : "";
+  document.getElementById("reviewMsg").textContent="";
+  document.getElementById("reviewSend").disabled=false;
+  c.classList.remove("hidden");
+}
+
+async function sendReview(){
+  const msg=document.getElementById("reviewMsg"), btn=document.getElementById("reviewSend");
+  if(!reviewStars){ msg.textContent="Please tap the stars to give a rating."; return; }
+  btn.disabled=true; msg.textContent="Sending…";
+  try{
+    const r=await fetch(REVIEW_API,{method:"POST",headers:{apikey:REVIEW_KEY,Authorization:"Bearer "+REVIEW_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({rating:reviewStars,comment:document.getElementById("reviewText").value.trim().slice(0,500)||null,name:document.getElementById("reviewName").value.trim().slice(0,60)||null,order_no:(lastOrderNumber||"").slice(0,40)||null})});
+    if(!r.ok) throw new Error(r.status);
+    msg.textContent="🙏 Thank you! Your review will appear after NEPA TOP checks it.";
+  }catch(e){ btn.disabled=false; msg.textContent="Could not send right now. Please try again."; }
+}
+
+function esc(t){ return String(t||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+async function loadReviews(){
+  try{
+    const r=await fetch(REVIEW_API+"?select=rating,comment,name,created_at&approved=eq.true&order=created_at.desc&limit=50",{headers:{apikey:REVIEW_KEY,Authorization:"Bearer "+REVIEW_KEY}});
+    if(!r.ok) return;
+    const rows=await r.json();
+    if(!rows.length) return;
+    const avg=rows.reduce((a,x)=>a+x.rating,0)/rows.length;
+    document.getElementById("rwAvg").textContent="★ "+avg.toFixed(1)+" · "+rows.length+" review"+(rows.length>1?"s":"");
+    document.getElementById("rwList").innerHTML=rows.slice(0,6).map(x=>`<div class="rw-item"><div class="rw-stars">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</div>${x.comment?`<p>${esc(x.comment)}</p>`:""}<small>${esc(x.name||"Customer")} · ${new Date(x.created_at).toLocaleDateString()}</small></div>`).join("");
+    document.getElementById("reviewsWall").classList.remove("hidden");
+  }catch(e){}
+}
+loadReviews();
 
 showFood();
 
