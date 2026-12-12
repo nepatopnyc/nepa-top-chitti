@@ -510,11 +510,8 @@ id="kitchenCard"
 
 <div class="status">
 
-Customer-facing DIVA (VX-0100) says approximately
-10–15 minutes.
-
-Kitchen chooses the final estimated ready time
-after reviewing the order.
+The customer sees “Waiting for kitchen to confirm” until
+the kitchen accepts the order and sets the ready time.
 
 </div>
 
@@ -1381,7 +1378,7 @@ document
 .getElementById("message")
 .textContent =
 
-"Perfect! Please confirm your order. DIVA (VX-0100) estimates approximately 10–15 minutes. Can I get your name and phone number, please?";
+"Perfect! Please confirm your order. The kitchen will confirm your ready time. Can I get your name and phone number, please?";
 
 updateTotals();
 
@@ -1501,7 +1498,7 @@ document
 .getElementById("message")
 .textContent =
 
-`Thank you, ${name}! Your order is confirmed. DIVA (VX-0100) estimates approximately 10–15 minutes. The kitchen will now review the order and set the final ready time.`;
+`Thank you, ${name}! Your order is received. ⏳ Waiting for the kitchen to confirm. We will let you know your ready time shortly.`;
 
 
 document
@@ -1545,15 +1542,26 @@ return;
 
 }
 
-finalKitchenTime = time;
+const mins = parseInt(time,10) || 0;
+const readyAt = new Date(Date.now() + mins*60000)
+.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+
+finalKitchenTime = time + " (ready at " + readyAt + ")";
 
 document
 .getElementById("kitchenMessage")
 .textContent =
 
-"Final kitchen ready time set to " +
-time +
+"Kitchen accepted the order. Ready time set to " +
+finalKitchenTime +
 ".";
+
+const msg = document.getElementById("message");
+if(msg){
+msg.textContent = "✅ Kitchen accepted your order! It will be ready in " + time + ", around " + readyAt + ".";
+}
+
+try{ if(typeof divaSay === "function") divaSay(nepali ? "किचनले अर्डर स्वीकार गर्यो। " + mins + " मिनेटमा तयार हुन्छ।" : "Good news! The kitchen accepted your order. It will be ready in " + time + ".", null); }catch(e){}
 
 buildReceipt();
 
@@ -1597,7 +1605,7 @@ item.price
 const readyText =
 finalKitchenTime
 ? finalKitchenTime
-: "Pending kitchen confirmation";
+: "⏳ Waiting for kitchen to confirm";
 
 
 document
@@ -1756,7 +1764,7 @@ function showEmailReceipt(){
 const readyText =
 finalKitchenTime
 ? finalKitchenTime
-: "Kitchen confirmation pending";
+: "Waiting for kitchen to confirm";
 
 
 document
