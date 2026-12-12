@@ -432,6 +432,7 @@ h1 .nepa,.greeting .nepa{ color:#e52222; } h1 .top,.greeting .top{ color:#fff; }
 #receiptOverlay img{ width:100%; height:auto; border-radius:14px; background:#fff; -webkit-touch-callout:default; }
 #receiptOverlay .ro-tip{ color:#fff; font-size:16px; margin:0 0 12px; }
 #receiptOverlay button{ margin-top:12px; width:100%; }
+.pic .minus{ position:absolute; left:-6px; bottom:-6px; width:32px; height:32px; border-radius:50%; background:#2a2a2a; color:#fff; border:2px solid var(--gold); font-weight:900; font-size:22px; line-height:28px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.6); }
 </style>
 </head>
 
@@ -1038,6 +1039,13 @@ else { document.getElementById("status").textContent = "Phone number coming soon
 return false;
 }
 
+function removeItem(item){
+if(!order[item.name] || !order[item.name].qty) return;
+order[item.name].qty--;
+if(order[item.name].qty <= 0) delete order[item.name];
+renderOrder();
+}
+
 function renderMenu(items){
 
 const grid =
@@ -1062,13 +1070,13 @@ button.innerHTML =
 </div>
 <div class="pic">
 <img src="${itemImage(item.name)}" alt="">
-${order[item.name] && order[item.name].qty ? `<b class="qty">${order[item.name].qty}</b>` : ""}
-<b class="add">+</b>
+${order[item.name] && order[item.name].qty ? `<b class="qty">${order[item.name].qty}</b><b class="minus" aria-label="Remove one">−</b>` : ""}
+<b class="add" aria-label="Add one">+</b>
 </div>
 `;
 
 button.onclick =
-()=>addItem(item);
+(e)=>{ if(e.target.closest(".minus")) removeItem(item); else addItem(item); };
 
 grid.appendChild(button);
 
