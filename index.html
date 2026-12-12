@@ -425,6 +425,13 @@ h1 .nepa,.greeting .nepa{ color:#e52222; } h1 .top,.greeting .top{ color:#fff; }
 .heard{ margin-top:8px; font-size:14px; color:#bdb5a6; font-style:italic; min-height:1em; }
 @media (prefers-reduced-motion:reduce){ .diva-btn.listening .diva{ animation:none; } }
 .receipt .r-brand{ margin:-8px 0 2px; font-family:Georgia,serif; font-size:30px; }
+.receipt-actions{ display:grid !important; grid-template-columns:1fr 1fr; gap:10px; }
+.receipt-actions button{ width:100%; margin:0; white-space:nowrap; font-size:15px; padding-left:8px; padding-right:8px; }
+#receiptOverlay{ position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; padding:16px; }
+#receiptOverlay .ro-box{ max-width:420px; width:100%; max-height:100%; overflow:auto; text-align:center; }
+#receiptOverlay img{ width:100%; height:auto; border-radius:14px; background:#fff; -webkit-touch-callout:default; }
+#receiptOverlay .ro-tip{ color:#fff; font-size:16px; margin:0 0 12px; }
+#receiptOverlay button{ margin-top:12px; width:100%; }
 </style>
 </head>
 
@@ -802,7 +809,7 @@ id="receiptCard"
 
 <div id="receiptContainer"></div>
 
-<div class="actions">
+<div class="actions receipt-actions">
 
 <button
 class="primary"
@@ -2076,7 +2083,11 @@ function divaTap(){
 try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }catch(e){}
 
 
-/* ===== Save receipt as a photo (iPhone: Share → Save Image) ===== */
+/* ===== Save receipt as a photo =====
+   The picture is made ahead of time, so tapping the button can open the iPhone share sheet at once.
+   If sharing is not allowed (in-app browsers), the picture opens full screen: press and hold → Save to Photos. */
+let receiptBlob = null, receiptURL = "", receiptTimer = 0, receiptJob = null;
+
 function loadHtml2Canvas(){
   if(window.html2canvas) return Promise.resolve();
   return new Promise((res,rej)=>{
@@ -2086,31 +2097,61 @@ function loadHtml2Canvas(){
   });
 }
 
+function makeReceiptImage(){
+  const el=document.getElementById("printReceipt");
+  if(!el) return Promise.resolve(null);
+  receiptJob = loadHtml2Canvas()
+    .then(()=>html2canvas(el,{scale:3,backgroundColor:"#ffffff"}))
+    .then(canvas=>new Promise(r=>canvas.toBlob(blob=>{
+      if(receiptURL) URL.revokeObjectURL(receiptURL);
+      receiptBlob=blob; receiptURL=URL.createObjectURL(blob); r(blob);
+    },"image/png")))
+    .catch(()=>null);
+  return receiptJob;
+}
+
+function scheduleReceiptImage(){
+  receiptBlob=null;
+  clearTimeout(receiptTimer);
+  receiptTimer=setTimeout(makeReceiptImage,400);
+}
+
+function showReceiptImage(){
+  let ov=document.getElementById("receiptOverlay");
+  if(!ov){
+    ov=document.createElement("div");
+    ov.id="receiptOverlay";
+    ov.innerHTML='<div class="ro-box"><p class="ro-tip">📷 Press and hold the receipt, then tap <b>“Save to Photos”</b>.</p><img id="roImg" alt="NEPA TOP receipt"><button class="secondary" id="roClose">Close</button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector("#roClose").onclick=()=>ov.remove();
+  }
+  ov.querySelector("#roImg").src=receiptURL;
+}
+
 async function saveReceiptPhoto(){
   const btn=document.getElementById("savePhotoBtn");
-  const el=document.getElementById("printReceipt");
-  if(!el){ alert("Please confirm an order first."); return; }
+  if(!document.getElementById("printReceipt")) return;
+  if(receiptBlob){
+    const name="NEPA-TOP-"+(lastOrderNumber||"receipt")+".png";
+    const file=new File([receiptBlob],name,{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:"NEPA TOP Receipt"}); return; }
+      catch(e){ if(e && e.name==="AbortError") return; }
+    }
+    showReceiptImage();
+    return;
+  }
   const label=btn.textContent;
   btn.textContent="⏳ Preparing…"; btn.disabled=true;
-  try{
-    await loadHtml2Canvas();
-    const canvas=await html2canvas(el,{scale:3,backgroundColor:"#ffffff",useCORS:true});
-    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
-    const name="NEPA-TOP-"+(lastOrderNumber||"receipt")+".png";
-    const file=new File([blob],name,{type:"image/png"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"NEPA TOP Receipt"});
-    }else{
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),4000);
-    }
-  }catch(e){
-    if(!(e && e.name==="AbortError")) alert("Could not save the receipt. Please take a screenshot instead.");
-  }finally{
-    btn.textContent=label; btn.disabled=false;
-  }
+  await (receiptJob && !receiptBlob ? receiptJob : makeReceiptImage());
+  if(!receiptBlob) await makeReceiptImage();
+  btn.textContent=label; btn.disabled=false;
+  if(receiptBlob) showReceiptImage();
+  else document.getElementById("message").textContent="Could not make the receipt picture. Please take a screenshot.";
 }
+
+const _buildReceiptOriginal = buildReceipt;
+buildReceipt = function(){ const r=_buildReceiptOriginal.apply(this,arguments); scheduleReceiptImage(); return r; };
 
 showFood();
 
