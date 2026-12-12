@@ -812,6 +812,14 @@ onclick="window.print()"
 </button>
 
 <button
+class="success"
+id="savePhotoBtn"
+onclick="saveReceiptPhoto()"
+>
+📷 Save to Photos
+</button>
+
+<button
 class="secondary"
 onclick="showEmailReceipt()"
 >
@@ -2066,6 +2074,43 @@ function divaTap(){
   divaSay(nepali ? "नमस्ते! म DIVA। के अर्डर गर्नुहुन्छ?" : "Namaste! I'm DIVA. What would you like to order?", divaListen);
 }
 try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }catch(e){}
+
+
+/* ===== Save receipt as a photo (iPhone: Share → Save Image) ===== */
+function loadHtml2Canvas(){
+  if(window.html2canvas) return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="js/html2canvas.min.js";
+    s.onload=res; s.onerror=rej; document.head.appendChild(s);
+  });
+}
+
+async function saveReceiptPhoto(){
+  const btn=document.getElementById("savePhotoBtn");
+  const el=document.getElementById("printReceipt");
+  if(!el){ alert("Please confirm an order first."); return; }
+  const label=btn.textContent;
+  btn.textContent="⏳ Preparing…"; btn.disabled=true;
+  try{
+    await loadHtml2Canvas();
+    const canvas=await html2canvas(el,{scale:3,backgroundColor:"#ffffff",useCORS:true});
+    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    const name="NEPA-TOP-"+(lastOrderNumber||"receipt")+".png";
+    const file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"NEPA TOP Receipt"});
+    }else{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+    }
+  }catch(e){
+    if(!(e && e.name==="AbortError")) alert("Could not save the receipt. Please take a screenshot instead.");
+  }finally{
+    btn.textContent=label; btn.disabled=false;
+  }
+}
 
 showFood();
 
